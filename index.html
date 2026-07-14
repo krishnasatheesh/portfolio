@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Krishna S Kumar | Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #10121C;
+    --surface: #181B2B;
+    --surface-2: #1F2338;
+    --line: #2B2F47;
+    --text: #EDEFF7;
+    --muted: #9297AF;
+    --amber: #FFB454;
+    --periwinkle: #8CA2FF;
+  }
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+  body{
+    margin:0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+  }
+  h1,h2,h3{ font-family:'Fraunces', serif; margin:0; font-weight:600; }
+  .mono{ font-family:'IBM Plex Mono', monospace; }
+  a{ color: inherit; }
+  ::selection{ background: var(--amber); color: #1A1206; }
+
+  .wrap{ max-width: 980px; margin:0 auto; padding: 0 28px; }
+
+  nav{
+    position: sticky; top:0; z-index:20;
+    backdrop-filter: blur(10px);
+    background: rgba(16,18,28,0.8);
+    border-bottom: 1px solid var(--line);
+  }
+  nav .wrap{ display:flex; align-items:center; justify-content:space-between; padding: 18px 28px; }
+  .logo{ font-family:'Fraunces', serif; font-weight:700; font-size:1.1rem; }
+  .logo span{ color: var(--amber); }
+  nav ul{ list-style:none; display:flex; gap: 30px; margin:0; padding:0; }
+  nav a{ text-decoration:none; color: var(--muted); font-size: 0.9rem; transition: color .2s; }
+  nav a:hover{ color: var(--amber); }
+  @media (max-width:760px){ nav ul{ display:none; } }
+
+  section{ padding: 100px 0; }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    color: var(--periwinkle);
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{ content:''; width:20px; height:1px; background: var(--periwinkle); }
+
+  /* HERO */
+  .hero{ padding-top: 150px; padding-bottom: 80px; }
+  .hero .kicker{
+    font-family:'IBM Plex Mono', monospace;
+    color: var(--amber);
+    font-size: 0.82rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .hero h1{ font-size: clamp(2.4rem, 6vw, 4rem); line-height:1.08; letter-spacing:-0.01em; }
+  .hero h1 em{ font-style: italic; color: var(--amber); }
+  .hero p.role{ color: var(--muted); font-size: 1.1rem; margin-top: 22px; max-width: 620px; }
+  .hero-links{ margin-top: 38px; display:flex; gap:14px; flex-wrap:wrap; }
+  .btn{
+    padding: 12px 22px; border-radius: 6px; text-decoration:none;
+    font-size: 0.9rem; font-weight:600; display:inline-flex; align-items:center; gap:8px;
+    transition: transform .2s, box-shadow .2s;
+  }
+  .btn-primary{ background: var(--amber); color: #1A1206; }
+  .btn-primary:hover{ transform: translateY(-2px); box-shadow: 0 8px 22px rgba(255,180,84,0.25); }
+  .btn-ghost{ border:1px solid var(--line); color: var(--text); }
+  .btn-ghost:hover{ border-color: var(--periwinkle); color: var(--periwinkle); }
+
+  /* ABOUT */
+  .about-copy p{ color: var(--muted); font-size: 1.02rem; max-width: 680px; }
+  .about-copy p + p{ margin-top: 16px; }
+  .stat-row{ display:grid; grid-template-columns: repeat(4,1fr); gap: 16px; margin-top: 44px; }
+  .stat{
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 20px 18px;
+    background: var(--surface);
+  }
+  .stat .num{ font-family:'Fraunces', serif; font-size: 1.7rem; color: var(--amber); font-weight:600; }
+  .stat .lbl{ color: var(--muted); font-size: 0.82rem; margin-top: 4px; }
+  @media (max-width:760px){ .stat-row{ grid-template-columns: 1fr 1fr; } }
+
+  /* SKILLS */
+  .skill-groups{ display:grid; grid-template-columns: repeat(3,1fr); gap: 22px; margin-top: 40px; }
+  .skill-col{ border:1px solid var(--line); border-radius: 10px; padding: 22px; background: var(--surface); }
+  .skill-col h3{ font-family:'IBM Plex Mono', monospace; font-size: 0.82rem; color: var(--periwinkle); font-weight:500; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:14px; }
+  .tag-list{ display:flex; flex-wrap:wrap; gap:8px; }
+  .tag{
+    font-family:'IBM Plex Mono', monospace; font-size: 0.8rem;
+    padding: 6px 11px; border-radius: 5px;
+    background: var(--surface-2); border: 1px solid var(--line); color: var(--text);
+  }
+  @media (max-width:760px){ .skill-groups{ grid-template-columns: 1fr; } }
+
+  /* PROJECTS */
+  .project-filter{ display:flex; gap:10px; margin-top: 36px; flex-wrap:wrap; }
+  .filter-btn{
+    font-family:'IBM Plex Mono', monospace; font-size: 0.78rem;
+    padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line);
+    background: transparent; color: var(--muted); cursor:pointer; transition: all .2s;
+  }
+  .filter-btn.active, .filter-btn:hover{ border-color: var(--amber); color: var(--amber); }
+  .project-grid{ display:grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 26px; }
+  .project{
+    background: var(--surface); border:1px solid var(--line); border-radius: 12px;
+    padding: 28px; transition: border-color .25s, transform .25s;
+  }
+  .project:hover{ border-color: var(--periwinkle); transform: translateY(-3px); }
+  .project .idx{ font-family:'IBM Plex Mono', monospace; font-size: 0.72rem; color: var(--amber); letter-spacing:0.08em; }
+  .project h3{ font-size: 1.15rem; margin-top: 8px; }
+  .project p{ color: var(--muted); font-size: 0.92rem; margin-top: 10px; }
+  .project-stack{ margin-top: 14px; display:flex; flex-wrap:wrap; gap:6px; }
+  .project-stack span{
+    font-family:'IBM Plex Mono', monospace; font-size: 0.72rem; color: var(--muted);
+    border: 1px solid var(--line); padding: 3px 9px; border-radius: 999px;
+  }
+  .project.hidden{ display:none; }
+  @media (max-width:760px){ .project-grid{ grid-template-columns: 1fr; } }
+
+  /* TIMELINE */
+  .timeline{ margin-top: 44px; border-left: 1px solid var(--line); padding-left: 32px; }
+  .t-item{ position:relative; padding-bottom: 38px; }
+  .t-item:last-child{ padding-bottom:0; }
+  .t-item::before{
+    content:''; position:absolute; left:-37px; top:5px;
+    width:9px; height:9px; border-radius:50%;
+    background: var(--periwinkle); box-shadow: 0 0 0 4px rgba(140,162,255,0.15);
+  }
+  .t-date{ font-family:'IBM Plex Mono', monospace; font-size: 0.76rem; color: var(--amber); }
+  .t-item h3{ font-size: 1.05rem; margin-top: 6px; }
+  .t-item .org{ color: var(--muted); font-size: 0.9rem; margin-top: 2px; }
+  .t-item p{ color: var(--muted); font-size: 0.9rem; margin-top: 8px; }
+
+  .ach-grid{ display:grid; grid-template-columns: repeat(2,1fr); gap: 12px; margin-top: 40px; }
+  .ach{
+    padding: 16px 18px; border:1px solid var(--line); border-radius: 10px;
+    font-size: 0.9rem; color: var(--muted); background: var(--surface);
+  }
+  @media (max-width:760px){ .ach-grid{ grid-template-columns: 1fr; } }
+
+  footer{ border-top: 1px solid var(--line); padding: 70px 0 44px; text-align:center; }
+  footer h2{ font-size: 2rem; }
+  footer p{ color: var(--muted); margin-top: 12px; }
+  footer .hero-links{ justify-content:center; margin-top: 30px; }
+  footer .fine{ margin-top: 50px; font-size: 0.78rem; color: #565C7A; font-family:'IBM Plex Mono', monospace; }
+
+  @media (prefers-reduced-motion: reduce){ *{ transition:none !important; scroll-behavior:auto !important; } }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="logo">KS<span>K</span></div>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <section class="hero">
+    <div class="kicker">Computer Science Undergraduate</div>
+    <h1>Hi, I'm <em>Krishna</em> S Kumar</h1>
+    <p class="role">I build Android &amp; Flutter apps that run real small businesses, and explore emerging tech on the side — from machine learning to quantum random number generation on real IBM Quantum hardware.</p>
+    <div class="hero-links">
+      <a class="btn btn-primary" href="mailto:krishnasatheeshkr@gmail.com">Email me</a>
+      <a class="btn btn-ghost" href="https://github.com/krishnasatheesh" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn btn-ghost" href="https://linkedin.com/in/krishna-s-kumar-645462373" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="eyebrow">Get to know me</div>
+    <div class="about-copy">
+      <p>I'm a Computer Science undergraduate at APJ Abdul Kalam Technological University, building production Flutter apps for real clients while chasing harder problems on the side — like comparing classical and quantum random number generation on actual IBM Quantum hardware.</p>
+      <p>Freelance work has meant shipping apps people depend on daily: order and payment tracking for a UAE business, medication reminders for patients and their guardians. I like pairing pragmatic delivery work with research-flavored side projects, and I'm continuously sharpening my skills through internships, hackathons, and technical training.</p>
+    </div>
+    <div class="stat-row">
+      <div class="stat"><div class="num">6+</div><div class="lbl">Projects built</div></div>
+      <div class="stat"><div class="num">2023</div><div class="lbl">B.Tech started</div></div>
+      <div class="stat"><div class="num">2</div><div class="lbl">Internships completed</div></div>
+      <div class="stat"><div class="num">SIH</div><div class="lbl">2025 college round</div></div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="eyebrow">What I work with</div>
+    <div class="skill-groups">
+      <div class="skill-col">
+        <h3>Programming</h3>
+        <div class="tag-list">
+          <span class="tag">Java</span><span class="tag">Python</span><span class="tag">SQL</span>
+          <span class="tag">C</span><span class="tag">Dart</span><span class="tag">HTML</span>
+        </div>
+      </div>
+      <div class="skill-col">
+        <h3>Tools &amp; Platforms</h3>
+        <div class="tag-list">
+          <span class="tag">Android Studio</span><span class="tag">Firebase</span><span class="tag">Firestore</span>
+          <span class="tag">Google Colab</span><span class="tag">Power BI</span><span class="tag">GitHub</span><span class="tag">VS Code</span>
+        </div>
+      </div>
+      <div class="skill-col">
+        <h3>Working style</h3>
+        <div class="tag-list">
+          <span class="tag">Leadership</span><span class="tag">Teamwork</span><span class="tag">Problem solving</span>
+          <span class="tag">Client comms</span><span class="tag">Project mgmt</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="eyebrow">What I've built</div>
+    <div class="project-filter">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="web">Web</button>
+      <button class="filter-btn" data-filter="mobile">Mobile</button>
+      <button class="filter-btn" data-filter="data">Data / ML</button>
+    </div>
+    <div class="project-grid">
+
+      <div class="project" data-cat="web data">
+        <div class="idx">01 · MINI PROJECT</div>
+        <h3>Quantum Security Hub</h3>
+        <p>A web platform generating and comparing classical vs. quantum random numbers on real IBM Quantum hardware. Runs entropy, chi-square, autocorrelation, NIST frequency, and Monte Carlo tests, with modules for password generation and secure communication demos.</p>
+        <div class="project-stack"><span>Python</span><span>Flask</span><span>Qiskit</span><span>IBM Quantum</span><span>JS</span></div>
+      </div>
+
+      <div class="project" data-cat="mobile">
+        <div class="idx">02 · FREELANCE</div>
+        <h3>Foraway UAE Mobile App</h3>
+        <p>Production Flutter app handling order creation, payment processing, and expense tracking, with real-time order status updates for 20+ users.</p>
+        <div class="project-stack"><span>Flutter</span><span>Firebase</span></div>
+      </div>
+
+      <div class="project" data-cat="mobile">
+        <div class="idx">03 · FREELANCE</div>
+        <h3>GuardianDose Health App</h3>
+        <p>Healthcare app for pill assignment, reminders, and patient health monitoring, with separate patient and guardian dashboards.</p>
+        <div class="project-stack"><span>Flutter</span><span>Firebase</span></div>
+      </div>
+
+      <div class="project" data-cat="data">
+        <div class="idx">04 · DATA SCIENCE</div>
+        <h3>Fracture Prediction Using Data Science</h3>
+        <p>Machine learning system to predict fracture risk, built with data preprocessing, visualization, and supervised learning algorithms.</p>
+        <div class="project-stack"><span>Python</span><span>Scikit-learn</span><span>Machine Learning</span></div>
+      </div>
+
+      <div class="project" data-cat="mobile">
+        <div class="idx">05 · SOLO</div>
+        <h3>Expense Tracker App</h3>
+        <p>Real-time personal finance tracker with live balance updates.</p>
+        <div class="project-stack"><span>Android Studio</span><span>Firebase</span></div>
+      </div>
+
+      <div class="project" data-cat="mobile">
+        <div class="idx">06 · GROUP</div>
+        <h3>Salon Appointment App</h3>
+        <p>Appointment booking interface for multi-user salon management.</p>
+        <div class="project-stack"><span>Android Studio</span><span>XML</span></div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="eyebrow">My journey</div>
+    <div class="timeline">
+      <div class="t-item">
+        <div class="t-date">2023 – 2027</div>
+        <h3>B.Tech in Computer Science</h3>
+        <div class="org">APJ Abdul Kalam Technological University</div>
+      </div>
+      <div class="t-item">
+        <div class="t-date">2023</div>
+        <h3>Senior Secondary (CBSE)</h3>
+        <div class="org">Sree Maharshi Vidyalaya</div>
+      </div>
+      <div class="t-item">
+        <div class="t-date">2021</div>
+        <h3>Secondary (CBSE)</h3>
+        <div class="org">Sree Maharshi Vidyalaya</div>
+      </div>
+      <div class="t-item">
+        <div class="t-date">Jul – Aug 2024</div>
+        <h3>Android App Developer</h3>
+        <div class="org">ICT Academy</div>
+        <p>Built Android applications using Java and XML with improved UI/UX.</p>
+      </div>
+      <div class="t-item">
+        <div class="t-date">Jun 2024</div>
+        <h3>Data Science with AI Intern</h3>
+        <div class="org">Keltron Education Centre</div>
+        <p>Performed data analysis using Google Colab and created dashboards in Power BI.</p>
+      </div>
+    </div>
+
+    <div class="eyebrow" style="margin-top:60px;">Certifications &amp; achievements</div>
+    <div class="ach-grid">
+      <div class="ach">Qualified for Smart India Hackathon (SIH) 2025 — college level, Krishi Mithra</div>
+      <div class="ach">Developed two freelance Flutter apps (2025)</div>
+      <div class="ach">TinkerHub Women's Day Hackathon — To-Do List Website</div>
+      <div class="ach">NASA Hackathon — Space shooter game built in Scratch</div>
+      <div class="ach">Tata Forage — Data Consulting Simulation</div>
+      <div class="ach">Gen AI for All — Infosys Springboard</div>
+      <div class="ach">Hello Figma — IEDC NIT</div>
+      <div class="ach">AI &amp; Metaverse — UniqueWorld Robotics</div>
+    </div>
+  </section>
+
+</div>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="eyebrow" style="justify-content:center;">Let's connect</div>
+    <h2>Let's build something.</h2>
+    <p>Open to freelance mobile app work, internships, and research collaborations.</p>
+    <div class="hero-links">
+      <a class="btn btn-primary" href="mailto:krishnasatheeshkr@gmail.com">krishnasatheeshkr@gmail.com</a>
+      <a class="btn btn-ghost" href="tel:+916282114452">+91 6282114452</a>
+    </div>
+    <div class="fine">github.com/krishnasatheesh · linkedin.com/in/krishna-s-kumar-645462373</div>
+  </div>
+</footer>
+
+<script>
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const projects = document.querySelectorAll('.project');
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const f = btn.dataset.filter;
+      projects.forEach(p => {
+        const cats = p.dataset.cat.split(' ');
+        p.classList.toggle('hidden', f !== 'all' && !cats.includes(f));
+      });
+    });
+  });
+</script>
+
+</body>
+</html>
